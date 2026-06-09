@@ -1,93 +1,11 @@
 import { useState, useEffect } from "react";
 import "./styles.css";
 
-interface NodeData {
-  id: string;
-  name: string;
-  type: string;
-  style?: {
-    width?: number;
-    height?: number;
-    left?: number;
-    top?: number;
-    backgroundColor?: string;
-    borderRadius?: number;
-    parentWidth?: number;
-    parentHeight?: number;
-  };
-  props?: {
-    text?: string;
-  };
-  children?: NodeData[];
-  [key: string]: any; // Allow any properties from Figma
-}
-
-function sanitizeClassName(name: string): string {
-  return name.replace(/[^a-zA-Z0-9-_]/g, '-').replace(/^-+|-+$/g, '').replace(/-+/g, '-');
-}
-
-function generateHTML(node: NodeData, isRoot = true, indent = 0): string {
-  const className = sanitizeClassName(node.name);
-  const style = node.style || {};
-  const spaces = '  '.repeat(indent);
-  
-  const styles: string[] = [];
-  
-  if (isRoot) {
-    styles.push('position: relative');
-    if (style.width) styles.push(`width: ${style.width}px`);
-    if (style.height) styles.push(`height: ${style.height}px`);
-  } else {
-    styles.push('position: absolute');
-    const pw = style.parentWidth;
-    const ph = style.parentHeight;
-    
-    // Check if element is centered horizontally
-    if (pw && style.left !== undefined && style.width) {
-      const nodeCenter = style.left + (style.width / 2);
-      const parentCenter = pw / 2;
-      const isCentered = Math.abs(nodeCenter - parentCenter) < 5;
-      
-      if (isCentered) {
-        styles.push('left: 50%');
-        styles.push('transform: translateX(-50%)');
-      } else {
-        const leftPct = (style.left / pw) * 100;
-        styles.push(`left: ${leftPct.toFixed(2)}%`);
-      }
-    }
-    
-    if (ph && style.top !== undefined) {
-      const topPct = (style.top / ph) * 100;
-      styles.push(`top: ${topPct.toFixed(2)}%`);
-    }
-    
-    if (pw && style.width) {
-      const widthPct = (style.width / pw) * 100;
-      styles.push(`width: ${widthPct.toFixed(2)}%`);
-    }
-    
-    if (ph && style.height) {
-      const heightPct = (style.height / ph) * 100;
-      styles.push(`height: ${heightPct.toFixed(2)}%`);
-    }
-  }
-  
-  if (style.backgroundColor) styles.push(`background-color: ${style.backgroundColor}`);
-  if (style.borderRadius) styles.push(`border-radius: ${style.borderRadius}px`);
-  
-  const styleAttr = styles.length ? ` style="${styles.join('; ')}"` : '';
-  const textContent = node.props?.text || '';
-  const children = node.children?.map(c => generateHTML(c, false, indent + 1)).join('\n') || '';
-  
-  if (children) {
-    return `${spaces}<div class="${className}"${styleAttr}>\n${textContent ? spaces + '  ' + textContent + '\n' : ''}${children}\n${spaces}</div>`;
-  }
-  return `${spaces}<div class="${className}"${styleAttr}>${textContent}</div>`;
-}
+import type { FigoNode } from "../shared/ir";
+import { emitHtmlCss } from "./emitHtmlCss";
 
 function App() {
-  const [selection, setSelection] = useState<NodeData[] | null>(null);
+  const [selection, setSelection] = useState<FigoNode[] | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [accessToken, setAccessToken] = useState<string>('');
   const [showSettings, setShowSettings] = useState(false);
@@ -98,11 +16,11 @@ function App() {
     parent.postMessage({ pluginMessage: { type: 'saveToken', token: tokenInput } }, '*');
   };
 
-  const copyToClipboard = (node: NodeData, mode: 'json' | 'html') => {
+  const copyToClipboard = (node: FigoNode, mode: 'json' | 'html') => {
     try {
       const text = mode === 'json' 
         ? JSON.stringify(node, null, 2)
-        : generateHTML(node);
+        : emitHtmlCss(node);
       
       // Create a temporary textarea element
       const textarea = document.createElement('textarea');
@@ -153,6 +71,7 @@ function App() {
         setAccessToken('');
         setTokenInput('');
       }
+      
     };
     
     window.addEventListener('message', handleMessage);
@@ -268,7 +187,7 @@ function App() {
             {selection.map((node) => (
               <div key={node.id} className="node-card">
                 <div className="node-header">
-                  <span className="node-type">{node.type}</span>
+                  <span className="node-type">{node.role} · {node.figmaType}</span>
                   <h3 className="node-name">{node.name}</h3>
                 </div>
                 <div className="node-details">
@@ -330,7 +249,7 @@ function App() {
                   }}>
                     {viewMode === 'json' 
                       ? JSON.stringify(node, null, 2)
-                      : generateHTML(node)
+                      : emitHtmlCss(node)
                     }
                   </pre>
                 </div>
@@ -339,7 +258,8 @@ function App() {
           </div>
         )}
       </main>
-    </div>
+      
+</div>
   );
 }
 
