@@ -1,0 +1,58 @@
+{
+  "id": "root-t",
+  "name": "TextRow",
+  "role": "container",
+  "figmaType": "FRAME",
+  "box": { "x": 0, "y": 0, "width": 320, "height": 56 },
+  "layout": {
+    "kind": "flex",
+    "axis": "horizontal",
+    "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+    "gap": 8,
+    "wrap": false,
+    "main": "start",
+    "cross": "center"
+  },
+  "children": [
+    {
+      "id": "hug-text",
+      "name": "Label",
+      "role": "text",
+      "figmaType": "TEXT",
+      "box": { "x": 0, "y": 16, "width": 52, "height": 24 },
+      "layout": { "kind": "absolute" },
+      "sizing": { "h": "hug", "v": "hug" },
+      "grow": 0,
+      "text": {
+        "content": "Hello",
+        "style": {
+          "fontFamily": "Inter",
+          "fontWeight": 600,
+          "fontSize": 14,
+          "lineHeight": "24px",
+          "textAlign": "left"
+        }
+      }
+    },
+    {
+      "id": "fill-text",
+      "name": "Body",
+      "role": "text",
+      "figmaType": "TEXT",
+      "box": { "x": 60, "y": 16, "width": 260, "height": 24 },
+      "layout": { "kind": "absolute" },
+      "sizing": { "h": "fill", "v": "fixed" },
+      "grow": 1,
+      "text": {
+        "content": "Flexible caption text",
+        "style": {
+          "fontFamily": "Inter",
+          "fontWeight": 400,
+          "fontSize": 14,
+          "lineHeight": "24px",
+          "textAlign": "left"
+        }
+      }
+    }
+  ]
+}

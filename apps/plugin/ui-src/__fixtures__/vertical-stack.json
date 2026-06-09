@@ -1,0 +1,36 @@
+{
+  "id": "root-vs",
+  "name": "VerticalStack",
+  "role": "container",
+  "figmaType": "FRAME",
+  "box": { "x": 0, "y": 0, "width": 200, "height": 140 },
+  "layout": {
+    "kind": "flex",
+    "axis": "vertical",
+    "padding": { "top": 10, "right": 12, "bottom": 10, "left": 12 },
+    "gap": 8,
+    "wrap": false,
+    "main": "start",
+    "cross": "stretch"
+  },
+  "children": [
+    {
+      "id": "a-vs",
+      "name": "ItemA",
+      "role": "container",
+      "figmaType": "FRAME",
+      "box": { "x": 12, "y": 10, "width": 176, "height": 30 },
+      "layout": { "kind": "absolute" },
+      "paint": { "background": "#ff0000" }
+    },
+    {
+      "id": "b-vs",
+      "name": "ItemB",
+      "role": "container",
+      "figmaType": "FRAME",
+      "box": { "x": 12, "y": 48, "width": 176, "height": 30 },
+      "layout": { "kind": "absolute" },
+      "paint": { "background": "#0000ff" }
+    }
+  ]
+}

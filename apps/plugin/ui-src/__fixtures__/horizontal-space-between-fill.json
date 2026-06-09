@@ -1,0 +1,41 @@
+{
+  "id": "root-h",
+  "name": "Toolbar",
+  "role": "container",
+  "figmaType": "FRAME",
+  "box": { "x": 0, "y": 0, "width": 400, "height": 72 },
+  "layout": {
+    "kind": "flex",
+    "axis": "horizontal",
+    "padding": { "top": 8, "right": 16, "bottom": 8, "left": 16 },
+    "gap": 12,
+    "wrap": false,
+    "main": "space-between",
+    "cross": "center"
+  },
+  "paint": { "background": "#f5f5f5" },
+  "children": [
+    {
+      "id": "chip-h",
+      "name": "Chip",
+      "role": "container",
+      "figmaType": "FRAME",
+      "box": { "x": 16, "y": 16, "width": 72, "height": 40 },
+      "layout": { "kind": "absolute" },
+      "sizing": { "h": "hug", "v": "fixed" },
+      "grow": 0,
+      "paint": { "background": "#cccccc", "borderRadius": 8 }
+    },
+    {
+      "id": "fill-h",
+      "name": "GrowRegion",
+      "role": "container",
+      "figmaType": "FRAME",
+      "box": { "x": 100, "y": 16, "width": 284, "height": 40 },
+      "layout": { "kind": "absolute" },
+      "sizing": { "h": "fill", "v": "fixed" },
+      "grow": 1,
+      "paint": { "background": "#18a0fb" }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "root-n",
+  "name": "GroupOuter",
+  "role": "container",
+  "figmaType": "GROUP",
+  "box": { "x": 0, "y": 0, "width": 320, "height": 220 },
+  "layout": { "kind": "absolute" },
+  "constraints": { "h": "LEFT", "v": "TOP" },
+  "children": [
+    {
+      "id": "inner-al",
+      "name": "InnerStack",
+      "role": "container",
+      "figmaType": "FRAME",
+      "box": { "x": 24, "y": 32, "width": 200, "height": 120 },
+      "layout": {
+        "kind": "flex",
+        "axis": "vertical",
+        "padding": { "top": 6, "right": 8, "bottom": 6, "left": 8 },
+        "gap": 6,
+        "wrap": false,
+        "main": "start",
+        "cross": "stretch"
+      },
+      "paint": { "background": "#eeeeee", "borderRadius": 4 },
+      "children": [
+        {
+          "id": "pill-n",
+          "name": "Pill",
+          "role": "container",
+          "figmaType": "FRAME",
+          "box": { "x": 8, "y": 6, "width": 184, "height": 28 },
+          "layout": { "kind": "absolute" },
+          "paint": { "background": "#333333", "borderRadius": 14 }
+        }
+      ]
+    }
+  ]
+}
