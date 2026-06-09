@@ -14,6 +14,6 @@
     "sourceMap": true,
     "typeRoots": ["node_modules/@types", "node_modules/@figma"]
   },
-  "include": ["src"],
+  "include": ["plugin-src", "ui-src", "shared", "vite.config.ts", "vite-env.d.ts"],
   "exclude": ["node_modules"]
 }

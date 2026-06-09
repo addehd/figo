@@ -1,11 +1,19 @@
 import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
-import react from "@vitejs/plugin-react-swc";
+import react from "@vitejs/plugin-react";
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   root: "./ui-src",
-  plugins: [react(), viteSingleFile()],
+  plugins: [
+    react(),
+    ...(command === "build" ? [viteSingleFile()] : []),
+  ],
+  server: {
+    host: true,
+    port: 5173,
+    strictPort: true,
+  },
   build: {
     target: "ES2017",
     assetsInlineLimit: 100000000,
@@ -16,4 +24,4 @@ export default defineConfig({
       output: {},
     },
   },
-});
+}));
