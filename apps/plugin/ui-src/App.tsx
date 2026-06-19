@@ -10,7 +10,7 @@ function App() {
   const [accessToken, setAccessToken] = useState<string>('');
   const [showSettings, setShowSettings] = useState(false);
   const [tokenInput, setTokenInput] = useState('');
-  const [viewMode, setViewMode] = useState<'json' | 'html'>('json');
+  const [viewMode, setViewMode] = useState<'json' | 'html' | 'preview'>('json');
 
   const saveToken = () => {
     parent.postMessage({ pluginMessage: { type: 'saveToken', token: tokenInput } }, '*');
@@ -223,7 +223,22 @@ function App() {
                       HTML
                     </button>
                     <button
-                      onClick={() => copyToClipboard(node, viewMode)}
+                      onClick={() => setViewMode('preview')}
+                      style={{
+                        padding: "4px 12px",
+                        fontSize: "12px",
+                        cursor: "pointer",
+                        borderRadius: "4px",
+                        border: "1px solid #ccc",
+                        background: viewMode === 'preview' ? "#18a0fb" : "#fff",
+                        color: viewMode === 'preview' ? "#fff" : "#333",
+                        fontWeight: viewMode === 'preview' ? "600" : "400",
+                      }}
+                    >
+                      Preview
+                    </button>
+                    <button
+                      onClick={() => copyToClipboard(node, viewMode === 'preview' ? 'html' : viewMode)}
                       style={{
                         padding: "4px 12px",
                         fontSize: "12px",
@@ -239,6 +254,20 @@ function App() {
                       {copiedId === node.id ? "✓ Copied!" : "Copy"}
                     </button>
                   </div>
+                  {viewMode === 'preview' ? (
+                    <iframe
+                      srcDoc={generateHTML(node)}
+                      style={{
+                        width: "100%",
+                        height: "400px",
+                        border: "1px solid #e0e0e0",
+                        borderRadius: "4px",
+                        background: "#fff",
+                      }}
+                      sandbox="allow-scripts"
+                      title={`Preview of ${node.name}`}
+                    />
+                  ) : (
                   <pre style={{
                     background: "#f5f5f5",
                     padding: "12px",
@@ -247,11 +276,12 @@ function App() {
                     fontSize: "12px",
                     maxHeight: "400px"
                   }}>
-                    {viewMode === 'json' 
+                    {viewMode === 'json'
                       ? JSON.stringify(node, null, 2)
                       : emitHtmlCss(node)
                     }
                   </pre>
+                  )}
                 </div>
               </div>
             ))}
